@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}포인트 통계{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h1 class="h3 mb-4 text-gray-800">
+        <i class="bi bi-graph-up"></i> 포인트 통계
+    </h1>
+    
+    <!-- 통계 카드 -->
+    <div class="row mb-4">
+        <!-- 오늘 통계 -->
+        <div class="col-xl-4 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                오늘 적립
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                {{ "{:,}".format(stats.today.earned) }} P
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-plus-circle fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-4 col-md-6 mb-4">
+            <div class="card border-left-danger shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">
+                                오늘 사용
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                {{ "{:,}".format(stats.today.spent) }} P
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-dash-circle fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-4 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                오늘 순 증감
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                {{ "{:,}".format(stats.today.earned - stats.today.spent) }} P
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-graph-up fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 이번 달/전체 통계 -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">이번 달 통계</h6>
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm mb-0">
+                        <tr>
+                            <td>적립 포인트</td>
+                            <td class="text-right text-primary"><strong>{{ "{:,}".format(stats.month.earned) }}</strong> P</td>
+                        </tr>
+                        <tr>
+                            <td>사용 포인트</td>
+                            <td class="text-right text-danger"><strong>{{ "{:,}".format(stats.month.spent) }}</strong> P</td>
+                        </tr>
+                        <tr class="table-light">
+                            <td><strong>순 증감</strong></td>
+                            <td class="text-right"><strong>{{ "{:,}".format(stats.month.earned - stats.month.spent) }}</strong> P</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-success">전체 통계</h6>
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm mb-0">
+                        <tr>
+                            <td>총 적립 포인트</td>
+                            <td class="text-right text-primary"><strong>{{ "{:,}".format(stats.total.earned) }}</strong> P</td>
+                        </tr>
+                        <tr>
+                            <td>총 사용 포인트</td>
+                            <td class="text-right text-danger"><strong>{{ "{:,}".format(stats.total.spent) }}</strong> P</td>
+                        </tr>
+                        <tr class="table-light">
+                            <td><strong>현재 유통 포인트</strong></td>
+                            <td class="text-right"><strong>{{ "{:,}".format(stats.total.earned - stats.total.spent) }}</strong> P</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="text-center">
+        <a href="/admin/point/rules" class="btn btn-primary">
+            <i class="bi bi-gear"></i> 포인트 규칙 설정
+        </a>
+        <a href="/admin/point/ranking" class="btn btn-secondary">
+            <i class="bi bi-trophy"></i> 포인트 랭킹
+        </a>
+        <a href="/admin/point_list" class="btn btn-info">
+            <i class="bi bi-list"></i> 포인트 내역 (기본)
+        </a>
+    </div>
+</div>
+
+<style>
+.border-left-primary {
+    border-left: 0.25rem solid #4e73df !important;
+}
+.border-left-success {
+    border-left: 0.25rem solid #1cc88a !important;
+}
+.border-left-danger {
+    border-left: 0.25rem solid #e74a3b !important;
+}
+.text-xs {
+    font-size: 0.7rem;
+}
+</style>
+{% endblock %}
+

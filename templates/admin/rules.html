@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}포인트 규칙 설정{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h1 class="h3 mb-4 text-gray-800">
+        <i class="bi bi-coin"></i> 포인트 규칙 설정
+    </h1>
+    
+    {% if request.query_params.get('saved') %}
+    <div class="alert alert-success alert-dismissible fade show">
+        <i class="bi bi-check-circle"></i> 포인트 규칙이 저장되었습니다.
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endif %}
+    
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">활동 및 구매 포인트 규칙</h6>
+        </div>
+        <div class="card-body">
+            <form method="post" action="/admin/point/rules/update">
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr class="table-light">
+                                <th style="width: 60px;">활성화</th>
+                                <th style="width: 200px;">규칙 이름</th>
+                                <th style="width: 150px;">포인트</th>
+                                <th>설명</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for rule in rules %}
+                            <tr>
+                                <td class="text-center">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" 
+                                               name="active_{{ rule.id }}" 
+                                               id="active_{{ rule.id }}"
+                                               {% if rule.is_active %}checked{% endif %}>
+                                    </div>
+                                </td>
+                                <td>
+                                    <strong>{{ rule.rule_label }}</strong>
+                                    <br><small class="text-muted">{{ rule.rule_name }}</small>
+                                </td>
+                                <td>
+                                    <div class="input-group input-group-sm">
+                                        <input type="number" 
+                                               class="form-control" 
+                                               name="point_{{ rule.id }}" 
+                                               value="{{ rule.point_value }}"
+                                               {% if not rule.is_active %}disabled{% endif %}>
+                                        <span class="input-group-text">
+                                            {% if rule.rule_name == 'purchase_rate' %}%{% else %}P{% endif %}
+                                        </span>
+                                    </div>
+                                </td>
+                                <td>{{ rule.description }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i>
+                    <strong>안내</strong>
+                    <ul class="mb-0 mt-2">
+                        <li>음수 값은 포인트 차감을 의미합니다.</li>
+                        <li>비활성화된 규칙은 적용되지 않습니다.</li>
+                        <li>구매 적립률은 퍼센트(%)로 입력하세요.</li>
+                    </ul>
+                </div>
+                
+                <div class="d-flex justify-content-between mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save"></i> 설정 저장
+                    </button>
+                    <a href="/admin/point/stats" class="btn btn-secondary">
+                        <i class="bi bi-graph-up"></i> 통계 보기
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-success">활동 포인트</h6>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2">✅ 회원 활동에 따라 자동 적립</li>
+                        <li class="mb-2">✅ 게시글, 댓글, 로그인 등</li>
+                        <li>✅ 커뮤니티 활성화에 효과적</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-info">구매 포인트</h6>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2">✅ 상품 구매시 자동 적립</li>
+                        <li class="mb-2">✅ 리뷰 작성시 보너스 지급</li>
+                        <li>✅ 재구매 유도 효과</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// 체크박스 변경시 입력 필드 활성화/비활성화
+document.querySelectorAll('[id^="active_"]').forEach(checkbox => {
+    checkbox.addEventListener('change', function() {
+        const ruleId = this.id.replace('active_', '');
+        const input = document.querySelector(`[name="point_${ruleId}"]`);
+        input.disabled = !this.checked;
+    });
+});
+</script>
+{% endblock %}
+

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}포인트 랭킹{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h1 class="h3 mb-4 text-gray-800">
+        <i class="bi bi-trophy"></i> 포인트 랭킹 TOP 50
+    </h1>
+    
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">포인트 보유 순위</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="text-center" style="width: 80px;">순위</th>
+                            <th style="width: 150px;">회원 ID</th>
+                            <th style="width: 150px;">닉네임</th>
+                            <th class="text-right" style="width: 150px;">보유 포인트</th>
+                            <th class="text-center">회원 레벨</th>
+                            <th class="text-center">가입일</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for member in members %}
+                        <tr>
+                            <td class="text-center">
+                                {% if loop.index <= 3 %}
+                                <span class="badge 
+                                    {% if loop.index == 1 %}bg-warning
+                                    {% elif loop.index == 2 %}bg-secondary
+                                    {% else %}bg-danger{% endif %}">
+                                    {{ loop.index }}위
+                                </span>
+                                {% else %}
+                                {{ loop.index }}위
+                                {% endif %}
+                            </td>
+                            <td>{{ member.mb_id }}</td>
+                            <td>{{ member.mb_nick }}</td>
+                            <td class="text-right">
+                                <strong class="text-primary">{{ "{:,}".format(member.mb_point) }}</strong> P
+                            </td>
+                            <td class="text-center">
+                                <span class="badge bg-info">{{ member.mb_level }}</span>
+                            </td>
+                            <td class="text-center">
+                                {{ member.mb_datetime.strftime('%Y-%m-%d') if member.mb_datetime else '-' }}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center">포인트를 보유한 회원이 없습니다.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="text-center mt-3">
+                <a href="/admin/point/rules" class="btn btn-primary">
+                    <i class="bi bi-gear"></i> 포인트 규칙 설정
+                </a>
+                <a href="/admin/point/stats" class="btn btn-secondary">
+                    <i class="bi bi-graph-up"></i> 통계 보기
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
